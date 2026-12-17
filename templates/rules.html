@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NexusFlow - Rules Engine</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>NexusFlow</h2>
+    <a href="/">Dashboard</a>
+    <a href="/devices">Devices</a>
+    <a href="/rules">Rules Engine</a>
+    <a href="/alerts">Alerts</a>
+</div>
+
+<div class="main">
+    <h1>Rules Engine</h1>
+    <p>Monitor sensor conditions and automation rules.</p>
+
+    <div class="card">
+        <h3>Rule 1: High Temperature</h3>
+        <p>Condition: Temperature greater than 35°C</p>
+        <p>Action: Generate Alert</p>
+        <p class="success">● Rule Active</p>
+    </div>
+
+    <div class="card">
+        <h3>Rule 2: High Humidity</h3>
+        <p>Condition: Humidity greater than 80%</p>
+        <p>Action: Generate Alert</p>
+        <p class="success">● Rule Active</p>
+    </div>
+</div>
+
+</body>
+</html>

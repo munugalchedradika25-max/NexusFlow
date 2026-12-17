@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NexusFlow - Devices</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>NexusFlow</h2>
+    <a href="/">Dashboard</a>
+    <a href="/devices">Devices</a>
+    <a href="/rules">Rules Engine</a>
+    <a href="/alerts">Alerts</a>
+</div>
+
+<div class="main">
+    <h1>IoT Devices</h1>
+    <p>Manage and monitor your connected devices.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Temperature Sensor</h3>
+            <h2>Device ID: DEV001</h2>
+            <p>Temperature: 28°C</p>
+            <p class="success">● Online</p>
+        </div>
+
+        <div class="card">
+            <h3>Humidity Sensor</h3>
+            <h2>Device ID: DEV002</h2>
+            <p>Humidity: 65%</p>
+            <p class="success">● Online</p>
+        </div>
+
+        <div class="card">
+            <h3>Motion Sensor</h3>
+            <h2>Device ID: DEV003</h2>
+            <p>Motion: Detected</p>
+            <p class="success">● Online</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

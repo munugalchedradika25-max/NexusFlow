@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NexusFlow - Alerts</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>NexusFlow</h2>
+    <a href="/">Dashboard</a>
+    <a href="/devices">Devices</a>
+    <a href="/rules">Rules Engine</a>
+    <a href="/alerts">Alerts</a>
+</div>
+
+<div class="main">
+    <h1>Alerts & Notifications</h1>
+    <p>Monitor your IoT system alerts.</p>
+
+    <div class="card">
+        <h3>Temperature Alert</h3>
+        <p>Temperature exceeded 35°C.</p>
+        <p style="color:red;">● High Priority</p>
+    </div>
+
+    <div class="card">
+        <h3>Humidity Alert</h3>
+        <p>Humidity exceeded 80%.</p>
+        <p style="color:orange;">● Medium Priority</p>
+    </div>
+</div>
+
+</body>
+</html>
