@@ -1,55 +1,45 @@
 
-
 <!DOCTYPE html>
 <html>
 <head>
     <title>NexusFlow Dashboard</title>
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
-<div class="sidebar">
-    <h2>NexusFlow</h2>
-    <a href="/">Dashboard</a>
-    <a href="/devices">Devices</a>
-    <a href="/rules">Rules Engine</a>
-    <a href="/alerts">Alerts</a>
-</div>
+<header>
+    <h1>NexusFlow</h1>
+    <p>Visual IoT Telemetry & Rule Engine</p>
+</header>
 
-<div class="main">
-    <h1>IoT Dashboard</h1>
-    <p>Welcome to NexusFlow Monitoring System</p>
+<div class="container">
 
-    <div class="cards">
-        <div class="card">
-            <h3>Total Devices</h3>
-            <h1>12</h1>
-        </div>
-
-        <div class="card">
-            <h3>Active Devices</h3>
-            <h1>10</h1>
-        </div>
-
-        <div class="card">
-            <h3>Temperature</h3>
-            <h1>28°C</h1>
-        </div>
-
-        <div class="card">
-            <h3>Humidity</h3>
-            <h1>65%</h1>
-        </div>
-    </div>
+    <h2>IoT Dashboard</h2>
 
     <div class="card">
-        <h2>System Status</h2>
-        <p>All monitoring services are running.</p>
-        <p class="success">● System Online</p>
-    </div>
+    <h3>Temperature</h3>
+    <h2 id="temperature">28 °C</h2>
 </div>
 
+<div class="card">
+    <h3>Humidity</h3>
+    <h2 id="humidity">65 %</h2>
+</div>
+
+        <div class="card">
+            <h3>Device Status</h3>
+            <h2 class="status">Online</h2>
+        </div>
+
+    </div>
+
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
+
+
+
+
+
