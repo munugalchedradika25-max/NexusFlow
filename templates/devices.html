@@ -1,48 +1,78 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>NexusFlow - Devices</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusFlow | Devices</title>
     <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css') }}">
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
 <div class="sidebar">
-    <h2>NexusFlow</h2>
-    <a href="/">Dashboard</a>
-    <a href="/devices">Devices</a>
-    <a href="/rules">Rules Engine</a>
-    <a href="/alerts">Alerts</a>
+    <h2>⚡ NexusFlow</h2>
+    <p class="side-label">MAIN MENU</p>
+    <a href="/">▦ Dashboard</a>
+    <a href="/devices" class="active">▣ Devices</a>
+    <a href="/rules">⚙ Rules Engine</a>
+    <a href="/alerts">♧ Alerts</a>
 </div>
 
-<div class="main">
-    <h1>IoT Devices</h1>
-    <p>Manage and monitor your connected devices.</p>
-
-    <div class="cards">
-        <div class="card">
-            <h3>Temperature Sensor</h3>
-            <h2>Device ID: DEV001</h2>
-            <p>Temperature: 28°C</p>
-            <p class="success">● Online</p>
+<div class="main-content">
+    <header>
+        <div>
+            <h1>Device Management</h1>
+            <p>Monitor and manage your IoT devices</p>
         </div>
+    </header>
 
-        <div class="card">
-            <h3>Humidity Sensor</h3>
-            <h2>Device ID: DEV002</h2>
-            <p>Humidity: 65%</p>
-            <p class="success">● Online</p>
-        </div>
+    <section class="chart-card">
+        <h2>Add New Device</h2>
 
-        <div class="card">
-            <h3>Motion Sensor</h3>
-            <h2>Device ID: DEV003</h2>
-            <p>Motion: Detected</p>
-            <p class="success">● Online</p>
+        <form method="POST">
+            <input type="text" name="device_name"
+                   placeholder="Enter device name" required>
+
+            <select name="device_status">
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+            </select>
+
+            <button type="submit">Add Device</button>
+        </form>
+    </section>
+
+    <section class="chart-card">
+        <h2>Registered Devices</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Device Name</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for device in devices %}
+                    <tr>
+                        <td>{{ device.id }}</td>
+                        <td>{{ device.device_name }}</td>
+                        <td>{{ device.device_status }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No devices found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
-    </div>
+    </section>
+
 </div>
-
 </body>
 </html>

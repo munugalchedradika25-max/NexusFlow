@@ -1,39 +1,77 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>NexusFlow - Rules Engine</title>
+    <meta charset="UTF-8">
+    <title>NexusFlow | Rules Engine</title>
     <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css') }}">
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
 <div class="sidebar">
-    <h2>NexusFlow</h2>
-    <a href="/">Dashboard</a>
-    <a href="/devices">Devices</a>
-    <a href="/rules">Rules Engine</a>
-    <a href="/alerts">Alerts</a>
+    <h2>⚡ NexusFlow</h2>
+    <p class="side-label">MAIN MENU</p>
+    <a href="/">▦ Dashboard</a>
+    <a href="/devices">▣ Devices</a>
+    <a href="/rules" class="active">⚙ Rules Engine</a>
+    <a href="/alerts">♧ Alerts</a>
 </div>
 
-<div class="main">
-    <h1>Rules Engine</h1>
-    <p>Monitor sensor conditions and automation rules.</p>
+<div class="main-content">
+    <header>
+        <div>
+            <h1>Rules Engine</h1>
+            <p>Configure automatic sensor monitoring rules</p>
+        </div>
+    </header>
 
-    <div class="card">
-        <h3>Rule 1: High Temperature</h3>
-        <p>Condition: Temperature greater than 35°C</p>
-        <p>Action: Generate Alert</p>
-        <p class="success">● Rule Active</p>
-    </div>
+    <section class="chart-card">
+        <h2>Create New Rule</h2>
 
-    <div class="card">
-        <h3>Rule 2: High Humidity</h3>
-        <p>Condition: Humidity greater than 80%</p>
-        <p>Action: Generate Alert</p>
-        <p class="success">● Rule Active</p>
-    </div>
+        <form method="POST">
+            <input type="text" name="rule_name"
+                   placeholder="Enter rule name" required>
+
+            <input type="number" step="0.1" name="threshold"
+                   placeholder="Temperature threshold" required>
+
+            <button type="submit">Add Rule</button>
+        </form>
+    </section>
+
+    <section class="chart-card">
+        <h2>Configured Rules</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Rule Name</th>
+                    <th>Threshold (°C)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for rule in rules %}
+                <tr>
+                    <td>{{ rule.id }}</td>
+                    <td>{{ rule.rule_name }}</td>
+                    <td>{{ rule.threshold }}</td>
+                    <td>{{ rule.status }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">No rules configured</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
 </div>
 
 </body>
 </html>
+
+

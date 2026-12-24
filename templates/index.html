@@ -1,41 +1,166 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>NexusFlow Dashboard</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusFlow | IoT Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
 
-<header>
-    <h1>NexusFlow</h1>
-    <p>Visual IoT Telemetry & Rule Engine</p>
-</header>
+<div class="sidebar">
+    <h2>⚡ NexusFlow</h2>
+    <p class="side-label">MAIN MENU</p>
 
-<div class="container">
+    <a href="/" class="active">▦ Dashboard</a>
+    <a href="/devices">▣ Devices</a>
+    <a href="/rules">⚙ Rules Engine</a>
+    <a href="/alerts">♧ Alerts</a>
 
-    <h2>IoT Dashboard</h2>
-
-    <div class="card">
-    <h3>Temperature</h3>
-    <h2 id="temperature">28 °C</h2>
+    <div class="sidebar-bottom">
+        <p>IoT Telemetry Platform</p>
+        <small>Version 1.0</small>
+    </div>
 </div>
 
-<div class="card">
-    <h3>Humidity</h3>
-    <h2 id="humidity">65 %</h2>
-</div>
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to your IoT monitoring system</p>
+        </div>
+        <div class="status">● System Online</div>
+    </header>
+
+    <section class="stats">
 
         <div class="card">
-            <h3>Device Status</h3>
-            <h2 class="status">Online</h2>
+            <p>Total Devices</p>
+            <h2>{{ total_devices }}</h2>
+            <span>Registered devices</span>
         </div>
 
-    </div>
+        <div class="card">
+            <p>Online Devices</p>
+            <h2 class="green">{{ online_devices }}</h2>
+            <span>Active devices</span>
+        </div>
+
+        <div class="card">
+            <p>Offline Devices</p>
+            <h2 class="red">{{ offline_devices }}</h2>
+            <span>Inactive devices</span>
+        </div>
+
+        <div class="card">
+            <p>Temperature</p>
+            <h2>{{ temperature }} °C</h2>
+            <span>Current reading</span>
+        </div>
+
+    </section>
+
+    <section class="stats second-row">
+
+        <div class="card">
+            <p>Humidity</p>
+            <h2>{{ humidity }} %</h2>
+            <span>Current humidity level</span>
+        </div>
+
+        <div class="card">
+            <p>Monitoring Status</p>
+            <h2 class="green">Active</h2>
+            <span>Sensor monitoring enabled</span>
+        </div>
+
+    </section>
+
+    <section class="chart-card">
+        <h2>Sensor Analytics</h2>
+        <p>Recent temperature readings</p>
+        <canvas id="sensorChart"></canvas>
+    </section>
+
+    <section class="chart-card">
+        <h2>Recent Sensor Readings</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Temperature</th>
+                        <th>Humidity</th>
+                        <th>Status</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in readings %}
+                    <tr>
+                        <td>{{ item.temperature }} °C</td>
+                        <td>{{ item.humidity }} %</td>
+                        <td><span class="online">Online</span></td>
+                        <td>{{ item.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
 
 </div>
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<script>
+    const labels = {{ readings | map(attribute='created_at') | list | tojson }};
+    const temperatures = {{ readings | map(attribute='temperature') | list | tojson }};
+
+    const ctx = document.getElementById('sensorChart');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Temperature (°C)',
+                data: temperatures,
+                borderColor: '#38bdf8',
+                backgroundColor: 'rgba(56,189,248,0.15)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    ticks: { color: '#cbd5e1' },
+                    grid: { color: '#334155' }
+                },
+                x: {
+                    ticks: { color: '#cbd5e1' },
+                    grid: { color: '#334155' }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: { color: '#ffffff' }
+                }
+            }
+        }
+    });
+</script>
+
 </body>
 </html>
 
